@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Empresa {
+  id            Int      @id @default(autoincrement())
+  razao_social  String
+  nome_fantasia String?
+  cnpj          String   @unique
+  endereco      String?
+  telefone      String?
+  email         String?
+  status        String   @default("Ativa")
+  setores       Setor[]
+  colaboradores Colaborador[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("empresas")
+}
+
+model Setor {
+  id            Int      @id @default(autoincrement())
+  empresa_id    Int
+  nome          String
+  descricao     String?
+  empresa       Empresa  @relation(fields: [empresa_id], references: [id], onDelete: Cascade)
+  funcoes       Funcao[]
+  colaboradores Colaborador[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("setores")
+}
+
+model Funcao {
+  id                    Int      @id @default(autoincrement())
+  setor_id              Int
+  nome                  String
+  descricao             String?
+  periodicidade_aso_dias Int?
+  setor                 Setor    @relation(fields: [setor_id], references: [id], onDelete: Cascade)
+  colaboradores         Colaborador[]
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@map("funcoes")
+}
+
+model Colaborador {
+  id              Int       @id @default(autoincrement())
+  empresa_id      Int
+  setor_id        Int
+  funcao_id       Int
+  nome            String
+  cpf             String    @unique
+  data_nascimento DateTime
+  sexo            String
+  data_admissao   DateTime
+  status          String    @default("Contratado")
+  jovem_aprendiz  Boolean   @default(false)
+  data_ultimo_aso DateTime?
+  empresa         Empresa   @relation(fields: [empresa_id], references: [id])
+  setor           Setor     @relation(fields: [setor_id], references: [id])
+  funcao          Funcao    @relation(fields: [funcao_id], references: [id])
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@map("colaboradores")
+}

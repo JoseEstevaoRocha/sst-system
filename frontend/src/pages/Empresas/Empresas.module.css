@@ -1,0 +1,46 @@
+.page { display: flex; flex-direction: column; gap: 20px; }
+
+.filterBar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 20px; box-shadow: var(--shadow-sm);
+}
+
+.filterBar > *:last-child { margin-left: auto; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.card { display: flex; flex-direction: column; gap: 8px; transition: transform var(--transition), box-shadow var(--transition); }
+.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+.cardHeader { display: flex; align-items: center; justify-content: space-between; }
+
+.cardId {
+  font-size: 11px; font-weight: 700; color: var(--text-muted);
+  font-family: monospace;
+}
+
+.cardName { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+.cardRazao { font-size: 12px; color: var(--text-muted); margin-top: -4px; }
+.cardCnpj { font-size: 12px; color: var(--text-secondary); font-family: monospace; }
+
+.cardStats { display: flex; gap: 16px; padding: 10px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.stat { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-secondary); }
+
+.cardMeta { display: flex; flex-direction: column; gap: 3px; }
+.cardMeta span { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-muted); }
+
+.cardActions { display: flex; gap: 6px; margin-top: 4px; }
+
+.formGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+.formActions { display: flex; gap: 10px; justify-content: flex-end; }
+
+.viewGrid { display: flex; flex-direction: column; gap: 12px; }
+.viewRow { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.viewRow:last-child { border-bottom: none; }
+.viewRow > span { font-size: 13px; color: var(--text-muted); }
+.viewRow > strong { font-size: 13px; color: var(--text-primary); text-align: right; }
